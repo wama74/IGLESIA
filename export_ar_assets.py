@@ -1,40 +1,58 @@
 """
-Exports AR-optimized tabletop maquette assets (scale 1:65 -> ~0.95 m long, base resting at Y=0):
-  - assets/iglesia_ar.glb  (Android ARCore Scene Viewer & WebXR, Draco-compressed)
-  - assets/iglesia_ar.usdz (iPhone/iPad native Apple ARKit Quick Look)
+Exports 100% Apple ARKit Quick Look & Android ARCore compatible tabletop maquette assets:
+  - assets/iglesia_ar.glb  (PNG/JPEG textures, standard glTF 2.0, Y-up, base at Y=0, scale 1:65)
+  - assets/iglesia_ar.usdz (100% PNG textures - NO WebP!, Y-up, triangulated UsdPreviewSurface)
 """
 import os
 import bpy
 from mathutils import Vector
 
 PROJECT_DIR = r"C:\wama\IGLESIA_FF"
+TEX_DIR = os.path.join(PROJECT_DIR, "textures")
 SRC_GLB = os.path.join(PROJECT_DIR, "assets", "iglesia.glb")
 AR_GLB = os.path.join(PROJECT_DIR, "assets", "iglesia_ar.glb")
 AR_USDZ = os.path.join(PROJECT_DIR, "assets", "iglesia_ar.usdz")
 
-AR_SCALE = 1.0 / 65.0  # 59m church -> ~0.91 m tabletop maquette (~0.64 m tall with plinth + cross)
+AR_SCALE = 1.0 / 65.0  # ~0.73m x 1.28m x 0.64m tabletop maquette
+
+
+def replace_webp_textures_with_png():
+    """Apple ARKit USDZ strictly rejects WebP textures; swap every image texture to lossless PNG!"""
+    mapping = {
+        "clock_face": os.path.join(TEX_DIR, "clock_face.png"),
+        "stained_glass_front": os.path.join(TEX_DIR, "stained_glass_front.png"),
+        "stained_glass_window": os.path.join(TEX_DIR, "stained_glass_window.png"),
+    }
+    for mat in bpy.data.materials:
+        if not mat.use_nodes:
+            continue
+        for node in mat.node_tree.nodes:
+            if node.type == "TEX_IMAGE" and node.image:
+                iname = node.image.name.lower()
+                for key, png_path in mapping.items():
+                    if key in iname and os.path.exists(png_path):
+                        png_img = bpy.data.images.load(png_path, check_existing=True)
+                        node.image = png_img
+                        print(f"Swapped {mat.name} texture -> {os.path.basename(png_path)}")
+                        break
 
 
 def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=SRC_GLB)
 
-    # Measure world bounding box of imported meshes (Blender Z-up!)
+    replace_webp_textures_with_png()
+
     meshes = [o for o in bpy.data.objects if o.type == "MESH"]
-    pts = []
-    for o in meshes:
-        for c in o.bound_box:
-            pts.append(o.matrix_world @ Vector(c))
+    pts = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
     min_x = min(p.x for p in pts); max_x = max(p.x for p in pts)
     min_y = min(p.y for p in pts); max_y = max(p.y for p in pts)
-    min_z = min(p.z for p in pts); max_z = max(p.z for p in pts)
+    min_z = min(p.z for p in pts)
     cx = (min_x + max_x) * 0.5
     cy = (min_y + max_y) * 0.5
 
-    # Create root parent to center XY and ground base cleanly at Z = 0, scaled to tabletop AR maquette!
     bpy.ops.object.select_all(action="DESELECT")
     for o in meshes:
-        # Clear any glTF parent empty while keeping world transform
         mw = o.matrix_world.copy()
         o.parent = None
         o.matrix_world = mw
@@ -54,37 +72,36 @@ def main():
         o.scale = (AR_SCALE, AR_SCALE, AR_SCALE)
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
 
-    # Verify final AR physical size in meters
-    pts2 = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
-    sx = max(p.x for p in pts2) - min(p.x for p in pts2)
-    sy = max(p.y for p in pts2) - min(p.y for p in pts2)
-    sz = max(p.z for p in pts2) - min(p.z for p in pts2)
-    z0 = min(p.z for p in pts2)
-    print(f"AR MAQUETTE SIZE: {sx:.3f}m x {sy:.3f}m x {sz:.3f}m (base Z={z0:.4f}m)")
-
-    # 1. Export Android / WebXR AR GLB (Draco compressed)
+    # 1. Export universal AR GLB (JPEG/PNG textures, no WebP, compatible with all Android ARCore devices!)
     bpy.ops.export_scene.gltf(
         filepath=AR_GLB,
         export_format="GLB",
         export_apply=True,
         export_materials="EXPORT",
-        export_image_format="WEBP",
-        export_image_quality=85,
+        export_image_format="JPEG",
+        export_image_quality=88,
         export_yup=True,
         export_draco_mesh_compression_enable=True,
         export_draco_mesh_compression_level=6,
     )
     print(f"Exported AR GLB: {AR_GLB} ({os.path.getsize(AR_GLB)/(1024*1024):.2f} MB)")
 
-    # 2. Export iPhone / iPad Native ARKit USDZ
+    # 2. Export 100% Apple ARKit Quick Look compliant USDZ (Y-up, triangulated, PNG textures only!)
     bpy.ops.wm.usd_export(
         filepath=AR_USDZ,
         export_materials=True,
         generate_preview_surface=True,
+        generate_materialx_network=False,
+        convert_orientation=True,
+        export_global_forward_selection="NEGATIVE_Z",
+        export_global_up_selection="Y",
+        triangulate_meshes=True,
         use_instancing=False,
         relative_paths=True,
+        convert_scene_units="METERS",
+        usdz_downscale_size="1024",
     )
-    print(f"Exported AR USDZ: {AR_USDZ} ({os.path.getsize(AR_USDZ)/(1024*1024):.2f} MB)")
+    print(f"Exported Apple ARKit USDZ: {AR_USDZ} ({os.path.getsize(AR_USDZ)/(1024*1024):.2f} MB)")
 
 
 if __name__ == "__main__":

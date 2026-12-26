@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Iglesia 3D — Realidad Aumentada (AR)</title>
-  <meta name="description" content="Coloca el modelo 3D de la iglesia en Realidad Aumentada sobre tu mesa o piso usando la cámara de tu celular (Android e iPhone)." />
+  <meta name="description" content="Coloca el modelo 3D de la iglesia en Realidad Aumentada sobre tu mesa o piso usando la cámara de tu celular (iPhone ARKit y Android ARCore)." />
   <meta property="og:title" content="Iglesia 3D — Realidad Aumentada (AR)" />
   <meta property="og:description" content="Toca para proyectar la iglesia en 3D en tu espacio con la cámara de tu celular." />
   <meta property="og:image" content="assets/poster.jpg" />
@@ -13,7 +13,7 @@
   <style>
     :root {
       --bg: #0b1220;
-      --glass: rgba(12, 19, 34, 0.78);
+      --glass: rgba(12, 19, 34, 0.80);
       --border: rgba(148, 163, 184, 0.25);
       --accent: #38bdf8;
       --green: #22c55e;
@@ -33,6 +33,8 @@
       --poster-color: transparent;
       background: transparent;
     }
+    /* Hide model-viewer's default slot button so our universal iOS+Android button is always visible */
+    model-viewer::part(default-ar-button) { display: none; }
     .hud-top {
       position: fixed;
       top: max(12px, env(safe-area-inset-top));
@@ -65,36 +67,19 @@
       width: 9px; height: 9px; border-radius: 50%;
       background: var(--green); box-shadow: 0 0 10px var(--green);
     }
-    .ar-cta {
+    .ar-actions {
       position: fixed;
       left: 50%;
-      bottom: max(22px, env(safe-area-inset-bottom));
+      bottom: max(20px, env(safe-area-inset-bottom));
       transform: translateX(-50%);
-      z-index: 25;
-      display: inline-flex;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
       gap: 10px;
-      width: min(88vw, 360px);
-      padding: 16px 22px;
-      border: none;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      cursor: pointer;
-      box-shadow: 0 14px 36px rgba(37, 99, 235, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.22) inset;
-      transition: transform 0.15s ease;
+      width: min(92vw, 390px);
     }
-    .ar-cta:active { transform: translateX(-50%) scale(0.96); }
     .hint-bar {
-      position: fixed;
-      left: 50%;
-      bottom: calc(max(22px, env(safe-area-inset-bottom)) + 66px);
-      transform: translateX(-50%);
-      z-index: 20;
       padding: 7px 14px;
       border-radius: 999px;
       background: var(--glass);
@@ -102,11 +87,29 @@
       backdrop-filter: blur(12px);
       font-size: 12px;
       color: #cbd5e1;
-      white-space: nowrap;
-      max-width: 92vw;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      text-align: center;
+      max-width: 100%;
     }
+    .ar-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 22px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 14px 36px rgba(37, 99, 235, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.22) inset;
+      transition: transform 0.15s ease;
+    }
+    .ar-cta:active { transform: scale(0.96); }
+    .hidden { display: none !important; }
     /* Desktop QR overlay card */
     .qr-desktop {
       position: fixed;
@@ -142,15 +145,15 @@
   <header class="hud-top">
     <div class="pill">
       <span class="dot"></span>
-      <span>Iglesia 3D · Modo AR</span>
+      <span>Iglesia 3D · Realidad Aumentada</span>
     </div>
-    <a href="./" class="pill">← Visor 3D Completo</a>
+    <a href="./" class="pill">← Visor 3D</a>
   </header>
 
   <model-viewer
     id="ar-viewer"
     src="assets/iglesia_ar.glb"
-    ios-src="assets/iglesia_ar.usdz"
+    ios-src="assets/iglesia_ar.usdz#allowsContentScaling=1"
     poster="assets/poster.jpg"
     alt="Modelo 3D de la iglesia en Realidad Aumentada"
     ar
@@ -169,14 +172,27 @@
     min-camera-orbit="auto auto 0.55m"
     max-camera-orbit="auto 88deg 4.2m"
   >
-    <button slot="ar-button" class="ar-cta">
+    <div slot="ar-button" style="display:none"></div>
+  </model-viewer>
+
+  <!-- Universal Always-Visible AR Trigger (Native Apple rel="ar" for iPhone/iPad + ARCore for Android) -->
+  <div class="ar-actions">
+    <div class="hint-bar" id="hint-bar">
+      Toca el botón azul y apunta tu cámara a una mesa o al piso (escala 1:65)
+    </div>
+
+    <!-- Native Apple Quick Look direct link (bulletproof on iPhone Safari & iOS browsers!) -->
+    <a id="ios-ar-link" rel="ar" href="assets/iglesia_ar.usdz#allowsContentScaling=1" class="ar-cta hidden">
+      <img src="assets/poster.jpg" alt="" style="display:none" />
+      <span>📱</span>
+      <span>Abrir en Cámara AR (iPhone)</span>
+    </a>
+
+    <!-- Android ARCore / WebXR button -->
+    <button id="android-ar-btn" class="ar-cta">
       <span>📱</span>
       <span>Ver Iglesia en mi Espacio (AR)</span>
     </button>
-  </model-viewer>
-
-  <div class="hint-bar" id="hint-bar">
-    Apunta la cámara a una mesa o piso · Escala maqueta 1:65 (pellizca para agrandar)
   </div>
 
   <aside class="qr-desktop" aria-label="Código QR para abrir en celular">
@@ -188,11 +204,31 @@
   <script>
     const mv = document.getElementById("ar-viewer");
     const hint = document.getElementById("hint-bar");
+    const iosLink = document.getElementById("ios-ar-link");
+    const androidBtn = document.getElementById("android-ar-btn");
+
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    if (isIOS) {
+      iosLink.classList.remove("hidden");
+      androidBtn.classList.add("hidden");
+      hint.textContent = "iPhone detectado: toca «Abrir en Cámara AR» y apunta a una mesa o piso";
+    }
+
+    androidBtn.addEventListener("click", () => {
+      if (mv && typeof mv.activateAR === "function") {
+        mv.activateAR();
+      } else {
+        hint.textContent = "Abre este link en Google Chrome (Android) o Safari (iPhone) para usar AR";
+      }
+    });
+
     mv.addEventListener("ar-status", (ev) => {
       if (ev.detail.status === "session-started") {
         hint.textContent = "Mueve el celular lentamente sobre el piso o mesa para ubicar la iglesia";
       } else if (ev.detail.status === "failed") {
-        hint.textContent = "AR no disponible en este navegador — abre el enlace en Chrome (Android) o Safari (iPhone)";
+        hint.textContent = "Usa Safari en iPhone o Chrome en Android para activar la cámara AR";
       }
     });
   </script>
