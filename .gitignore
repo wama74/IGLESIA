@@ -1,0 +1,20 @@
+# Blender backups & AutoCAD lock files
+*.blend1
+*.blend2
+*.dwl
+*.dwl2
+
+# Local GPU / render caches
+.optix_cache/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Intermediate heavy exports (regenerable via scripts)
+guia_fotos/
+renders/v1/
+renders/v2/
+webapp_pack/renders/
+webapp_pack/overlays/
+iglesia_capture_pack.zip

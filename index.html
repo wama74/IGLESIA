@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Iglesia 3D — Visor Arquitectónico Interactivo</title>
+  <meta name="description" content="Explora en 3D interactivo el modelo arquitectónico completo de la iglesia: fachada, torre campanario calada, cúpula octogonal, capilla de bóvedas e interior." />
+  <meta property="og:title" content="Iglesia 3D — Visor Interactivo" />
+  <meta property="og:description" content="Gira, acerca y recorre el interior y exterior de la iglesia en 3D desde tu celular." />
+  <meta property="og:image" content="assets/poster.jpg" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="stylesheet" href="viewer/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Fullscreen 3D Canvas Container -->
+  <div id="canvas-wrap" aria-label="Visor 3D interactivo de la iglesia"></div>
+
+  <!-- Loading Overlay with Hero Render Poster -->
+  <div id="loader-screen" class="loader-screen">
+    <img src="assets/poster.jpg" alt="Vista previa 3D de la iglesia" class="loader-poster" />
+    <div class="loader-glass">
+      <div class="loader-badge">MODELO 3D INTERACTIVO</div>
+      <h1>Iglesia — Visor 3D</h1>
+      <p id="loader-status">Cargando geometría arquitectónica…</p>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+      <span id="progress-pct" class="progress-pct">0%</span>
+    </div>
+  </div>
+
+  <!-- Top Minimal Header HUD -->
+  <header class="hud-top">
+    <div class="brand-pill">
+      <span class="brand-dot"></span>
+      <div>
+        <div class="brand-title">Iglesia 3D</div>
+        <div class="brand-sub" id="model-stats">Arrastra para girar · Pellizca para zoom</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button id="btn-share" class="icon-btn" title="Compartir enlace" aria-label="Compartir enlace">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span class="btn-label">Compartir</span>
+      </button>
+      <button id="btn-help" class="icon-btn" title="Controles" aria-label="Ayuda de controles">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Right Floating Feature Controls (Lighting, Cutaway Roof, Auto-Orbit, Reset) -->
+  <aside class="hud-right" aria-label="Herramientas de visualización">
+    <button id="btn-light" class="tool-btn" title="Cambiar iluminación (Día / Atardecer / Noche)">
+      <span id="light-icon">☀️</span>
+      <span id="light-label">Día</span>
+    </button>
+    <button id="btn-cutaway" class="tool-btn" title="Abrir techo para ver el interior desde arriba">
+      <span>🏛️</span>
+      <span id="cutaway-label">Techo</span>
+    </button>
+    <button id="btn-orbit" class="tool-btn active" title="Activar/Pausar giro automático 360°">
+      <span>🔄</span>
+      <span>Giro</span>
+    </button>
+    <button id="btn-reset" class="tool-btn" title="Restablecer vista inicial">
+      <span>🎯</span>
+      <span>Inicio</span>
+    </button>
+  </aside>
+
+  <!-- Bottom Camera Presets Strip (Mobile Swipeable) -->
+  <nav class="hud-bottom" aria-label="Vistas rápidas de cámara">
+    <div class="preset-strip" id="preset-strip">
+      <button class="preset-chip active" data-preset="hero">Fachada 3/4</button>
+      <button class="preset-chip" data-preset="front">Frontal</button>
+      <button class="preset-chip" data-preset="tower">Torre y Reloj</button>
+      <button class="preset-chip" data-preset="dome">Cúpula y Bóvedas</button>
+      <button class="preset-chip" data-preset="aerial">Aérea</button>
+      <button class="preset-chip" data-preset="nave">Interior Nave</button>
+      <button class="preset-chip" data-preset="altar">Altar</button>
+    </div>
+  </nav>
+
+  <!-- Quick Controls Modal -->
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Cómo navegar el modelo 3D</h2>
+        <button id="btn-close-help" class="close-btn" aria-label="Cerrar">✕</button>
+      </div>
+      <ul class="help-list">
+        <li><strong>1 dedo (o clic izquierdo):</strong> girar 360° alrededor de la iglesia.</li>
+        <li><strong>2 dedos pellizcar (o rueda):</strong> acercar o alejar.</li>
+        <li><strong>2 dedos arrastrar (o clic derecho):</strong> mover lateralmente.</li>
+        <li><strong>Botón «Techo»:</strong> oculta las cubiertas para explorar el interior desde arriba.</li>
+        <li><strong>Botón «Día / Tarde / Noche»:</strong> cambia la luz solar y enciende los vitrales y el reloj.</li>
+        <li><strong>Barra inferior:</strong> salta suavemente entre vistas exteriores y el recorrido interior.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden">Enlace copiado al portapapeles</div>
+
+  <!-- WebGL Fallback Notice -->
+  <div id="fallback-box" class="fallback hidden">
+    <img src="assets/poster.jpg" alt="Vista 3D de la iglesia" />
+    <p>Tu navegador no pudo iniciar WebGL en este momento. Puedes ver esta vista previa renderizada en Cycles.</p>
+  </div>
+
+  <script type="module" src="viewer/app.js"></script>
+</body>
+</html>
