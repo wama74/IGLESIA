@@ -2,284 +2,276 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Iglesia 3D — Cámara AR sobre Marcador</title>
-  <meta name="description" content="Apunta la cámara de tu celular al cuadro HIRO de la tarjeta y observa la iglesia 3D brotando en vivo en Realidad Aumentada." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Iglesia 3D — Cámara AR en Vivo</title>
   <meta name="theme-color" content="#0b1220" />
-  <!-- Officially paired & verified CDN pair: A-Frame 1.3.0 + AR.js 3.4.7 via jsDelivr -->
   <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.7/aframe/build/aframe-ar.js"></script>
   <style>
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      color: #f8fafc;
-    }
-    .hud-top {
+    /* IMPORTANT: Do NOT set width/height 100% on html/body — AR.js manages body sizing for camera alignment! */
+    .ar-hud-top {
       position: fixed;
-      top: max(12px, env(safe-area-inset-top));
-      left: max(12px, env(safe-area-inset-left));
-      right: max(12px, env(safe-area-inset-right));
-      z-index: 999;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 9999;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       pointer-events: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    .status-pill, .nav-btn {
+    .ar-pill, .ar-nav {
       pointer-events: auto;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 14px;
+      padding: 8px 13px;
       border-radius: 999px;
-      background: rgba(11, 18, 32, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(11, 18, 32, 0.84);
+      border: 1px solid rgba(148, 163, 184, 0.4);
       color: #f8fafc;
       font-size: 12.5px;
       font-weight: 700;
       text-decoration: none;
     }
-    .status-pill.detected {
-      background: rgba(16, 185, 129, 0.32);
+    .ar-pill.ok {
+      background: rgba(16, 185, 129, 0.35);
       border-color: #34d399;
       color: #d1fae5;
     }
-    .status-pill.error {
-      background: rgba(239, 68, 68, 0.35);
-      border-color: #f87171;
-      color: #fee2e2;
-    }
-    .dot {
+    .ar-dot {
       width: 9px; height: 9px; border-radius: 50%;
-      background: #f59e0b; box-shadow: 0 0 10px #f59e0b;
-      flex-shrink: 0;
+      background: #f59e0b; flex-shrink: 0;
     }
-    .status-pill.detected .dot {
-      background: #22c55e; box-shadow: 0 0 12px #22c55e;
-    }
-    .hud-bottom {
+    .ar-pill.ok .ar-dot { background: #22c55e; }
+    .ar-hud-bottom {
       position: fixed;
-      left: 50%;
-      bottom: max(18px, env(safe-area-inset-bottom));
-      transform: translateX(-50%);
-      z-index: 999;
+      left: 0;
+      right: 0;
+      bottom: 16px;
+      z-index: 9999;
       display: flex;
+      flex-direction: column;
+      align-items: center;
       gap: 8px;
+      pointer-events: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .ar-bar {
+      pointer-events: auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
       padding: 7px 10px;
       border-radius: 999px;
-      background: rgba(11, 18, 32, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 18, 32, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.32);
     }
-    .ctrl-btn {
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(30, 41, 59, 0.85);
+    .ar-btn {
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.9);
       color: #f8fafc;
-      padding: 8px 13px;
+      padding: 7px 12px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
     }
-    .ctrl-btn.active {
-      background: #38bdf8;
-      color: #0b1220;
+    .ar-btn.primary {
+      background: #0284c7;
       border-color: #38bdf8;
     }
-    .ctrl-btn:active { transform: scale(0.94); }
-    .reticle-hint {
-      position: fixed;
-      inset: 0;
-      z-index: 500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-    .reticle-hint.hidden { opacity: 0; }
-    .reticle-box {
-      width: min(62vw, 250px);
-      height: min(62vw, 250px);
-      border: 3px dashed rgba(56, 189, 248, 0.82);
-      border-radius: 22px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-bottom: 14px;
-      background: rgba(11, 18, 32, 0.10);
-    }
-    .reticle-box span {
-      background: rgba(11, 18, 32, 0.86);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #e0f2fe;
+    .ar-btn.active {
+      background: #22c55e;
+      border-color: #4ade80;
+      color: #052e16;
     }
   </style>
 </head>
-<body>
-  <!-- Live Status HUD -->
-  <div class="hud-top">
-    <div id="status-pill" class="status-pill">
-      <span class="dot"></span>
-      <span id="status-text">Iniciando cámara AR y modelo 3D…</span>
+<body style="margin: 0px; overflow: hidden;">
+  <!-- Top Status Bar -->
+  <div class="ar-hud-top">
+    <div id="status-pill" class="ar-pill">
+      <span class="ar-dot"></span>
+      <span id="status-text">Cargando iglesia 3D…</span>
     </div>
-    <a href="./" class="nav-btn">Visor 3D</a>
+    <a href="./" class="ar-nav">Visor 3D</a>
   </div>
 
-  <!-- Scanning Target Reticle -->
-  <div id="reticle" class="reticle-hint">
-    <div class="reticle-box">
-      <span id="reticle-label">Encuadra el cuadro HIRO</span>
+  <!-- Bottom Controls -->
+  <div class="ar-hud-bottom">
+    <div class="ar-bar">
+      <button id="btn-free" class="ar-btn primary">🏛️ Mostrar Aquí (Sin Marcador)</button>
+    </div>
+    <div class="ar-bar">
+      <button id="btn-sm" class="ar-btn">− Tamaño</button>
+      <button id="btn-lg" class="ar-btn">+ Tamaño</button>
+      <button id="btn-rot" class="ar-btn">⟳ Girar</button>
+      <button id="btn-spin" class="ar-btn">Auto-Giro</button>
     </div>
   </div>
 
-  <!-- Live AR Interactive Controls -->
-  <div class="hud-bottom">
-    <button id="btn-sm" class="ctrl-btn">− Tamaño</button>
-    <button id="btn-lg" class="ctrl-btn">+ Tamaño</button>
-    <button id="btn-rot" class="ctrl-btn">⟳ Girar</button>
-    <button id="btn-spin" class="ctrl-btn">Auto-Giro</button>
-  </div>
-
-  <!-- Live Camera WebAR Scene (local camera_para.dat + local patt.hiro -> zero external 403 risk!) -->
+  <!-- Official Clean AR.js Single-Marker Scene (NO trackingMethod:best, low min-confidence for glossy screens!) -->
   <a-scene
     embedded
     vr-mode-ui="enabled: false"
-    renderer="logarithmicDepthBuffer: true; antialias: true; precision: medium;"
-    arjs="sourceType: webcam; debugUIEnabled: false; trackingMethod: best; detectionMode: mono; cameraParametersUrl: assets/camera_para.dat;"
+    renderer="logarithmicDepthBuffer: true; antialias: true;"
+    arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono; patternRatio: 0.5; cameraParametersUrl: assets/camera_para.dat;"
   >
     <a-assets timeout="30000">
       <a-asset-item id="iglesia-model" src="assets/iglesia_ar_lite.glb"></a-asset-item>
     </a-assets>
 
-    <!-- Balanced Architectural Daylight -->
-    <a-entity light="type: ambient; color: #dbeafe; intensity: 0.9"></a-entity>
-    <a-entity light="type: hemisphere; color: #e0f2fe; groundColor: #70665a; intensity: 1.1"></a-entity>
-    <a-entity light="type: directional; color: #fff6e5; intensity: 1.65" position="-2 4 3"></a-entity>
+    <!-- Lighting -->
+    <a-entity light="type: ambient; color: #dbeafe; intensity: 0.95"></a-entity>
+    <a-entity light="type: hemisphere; color: #e0f2fe; groundColor: #70665a; intensity: 1.15"></a-entity>
+    <a-entity light="type: directional; color: #fff6e5; intensity: 1.7" position="-2 4 3"></a-entity>
 
-    <!-- Local HIRO Pattern Marker -->
+    <!-- MODE A: HIRO Marker Anchor (auto-detects black HIRO box on screen or paper!) -->
     <a-marker
       id="church-marker"
       type="pattern"
       url="assets/patt.hiro"
+      min-confidence="0.18"
       smooth="true"
-      smoothCount="6"
-      smoothTolerance="0.01"
-      smoothThreshold="4"
+      smooth-count="5"
+      smooth-tolerance="0.02"
+      smooth-threshold="3"
     >
-      <!-- Instant glowing cyan anchor ring so marker lock is immediately unmistakable -->
       <a-ring
         color="#38bdf8"
-        radius-inner="0.58"
+        radius-inner="0.56"
         radius-outer="0.64"
         rotation="-90 0 0"
         position="0 0.01 0"
-        material="shader: flat; opacity: 0.85; transparent: true"
+        material="shader: flat; opacity: 0.9; transparent: true"
       ></a-ring>
-
-      <a-entity
-        id="church-rig"
-        position="0 0.02 0"
-        rotation="0 25 0"
-        scale="0.85 0.85 0.85"
-      >
-        <a-entity
-          id="church-entity"
-          gltf-model="#iglesia-model"
-          position="0 0 0"
-        ></a-entity>
+      <a-entity id="marker-rig" position="0 0.02 0" rotation="0 25 0" scale="0.85 0.85 0.85">
+        <a-entity id="marker-church" gltf-model="#iglesia-model"></a-entity>
       </a-entity>
     </a-marker>
 
-    <a-entity camera></a-entity>
+    <!-- Camera + MODE B: Instant Camera-Anchored Live AR (1-tap fallback if no marker is visible!) -->
+    <a-entity camera>
+      <a-entity
+        id="free-rig"
+        visible="false"
+        position="0 -0.55 -2.6"
+        rotation="12 28 0"
+        scale="0.85 0.85 0.85"
+      >
+        <a-entity id="free-church" gltf-model="#iglesia-model"></a-entity>
+      </a-entity>
+    </a-entity>
   </a-scene>
 
   <script>
     const marker = document.getElementById("church-marker");
-    const rig = document.getElementById("church-rig");
-    const churchEl = document.getElementById("church-entity");
+    const markerRig = document.getElementById("marker-rig");
+    const markerChurch = document.getElementById("marker-church");
+    const freeRig = document.getElementById("free-rig");
     const pill = document.getElementById("status-pill");
     const statusText = document.getElementById("status-text");
-    const reticle = document.getElementById("reticle");
+    const btnFree = document.getElementById("btn-free");
 
     let modelReady = false;
     let markerVisible = false;
+    let freeMode = false;
     let curScale = 0.85;
     let curRotY = 25;
     let spinning = false;
 
-    function refreshStatus() {
-      if (markerVisible) {
-        pill.classList.add("detected");
-        statusText.textContent = modelReady ? "Iglesia 3D activa en AR" : "Marcador OK · Cargando iglesia…";
-        reticle.classList.add("hidden");
+    function updateStatus() {
+      if (freeMode) {
+        pill.classList.add("ok");
+        statusText.textContent = modelReady ? "Iglesia 3D en Cámara Libre" : "Cargando iglesia 3D…";
+      } else if (markerVisible) {
+        pill.classList.add("ok");
+        statusText.textContent = modelReady ? "¡Cuadro HIRO detectado! Iglesia 3D activa" : "HIRO detectado · Cargando iglesia…";
       } else {
-        pill.classList.remove("detected");
+        pill.classList.remove("ok");
         statusText.textContent = modelReady ? "Listo · Apunta al cuadro HIRO" : "Descargando iglesia 3D (1.3 MB)…";
-        reticle.classList.remove("hidden");
       }
     }
 
-    churchEl.addEventListener("model-loaded", () => {
-      modelReady = true;
-      refreshStatus();
-    });
+    function applyTransform() {
+      markerRig.setAttribute("scale", `${curScale} ${curScale} ${curScale}`);
+      markerRig.setAttribute("rotation", `0 ${curRotY} 0`);
+      freeRig.setAttribute("scale", `${curScale} ${curScale} ${curScale}`);
+      freeRig.setAttribute("rotation", `12 ${curRotY} 0`);
+    }
 
-    churchEl.addEventListener("model-error", () => {
-      pill.classList.add("error");
-      statusText.textContent = "Error al cargar el modelo 3D";
+    markerChurch.addEventListener("model-loaded", () => {
+      modelReady = true;
+      updateStatus();
     });
 
     marker.addEventListener("markerFound", () => {
       markerVisible = true;
-      refreshStatus();
+      if (freeMode) {
+        freeMode = false;
+        freeRig.setAttribute("visible", "false");
+        btnFree.classList.remove("active");
+        btnFree.textContent = "🏛️ Mostrar Aquí (Sin Marcador)";
+      }
+      updateStatus();
     });
 
     marker.addEventListener("markerLost", () => {
       markerVisible = false;
-      refreshStatus();
+      updateStatus();
     });
 
-    window.addEventListener("camera-error", () => {
-      pill.classList.add("error");
-      statusText.textContent = "Permite la cámara en Safari (iPhone) o Chrome (Android)";
+    btnFree.addEventListener("click", () => {
+      freeMode = !freeMode;
+      freeRig.setAttribute("visible", freeMode ? "true" : "false");
+      btnFree.classList.toggle("active", freeMode);
+      btnFree.textContent = freeMode ? "✓ Ocultar (Volver a HIRO)" : "🏛️ Mostrar Aquí (Sin Marcador)";
+      updateStatus();
     });
 
     document.getElementById("btn-sm").addEventListener("click", () => {
-      curScale = Math.max(0.3, curScale * 0.8);
-      rig.setAttribute("scale", `${curScale} ${curScale} ${curScale}`);
+      curScale = Math.max(0.25, curScale * 0.8);
+      applyTransform();
     });
     document.getElementById("btn-lg").addEventListener("click", () => {
-      curScale = Math.min(3.5, curScale * 1.25);
-      rig.setAttribute("scale", `${curScale} ${curScale} ${curScale}`);
+      curScale = Math.min(3.2, curScale * 1.25);
+      applyTransform();
     });
     document.getElementById("btn-rot").addEventListener("click", () => {
       curRotY = (curRotY + 45) % 360;
-      rig.setAttribute("rotation", `0 ${curRotY} 0`);
+      applyTransform();
     });
     document.getElementById("btn-spin").addEventListener("click", (e) => {
       spinning = !spinning;
       e.currentTarget.classList.toggle("active", spinning);
     });
 
-    function tickSpin() {
+    // Touch drag anywhere to rotate in live camera mode!
+    let lastX = null;
+    window.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1) lastX = e.touches[0].clientX;
+    }, { passive: true });
+    window.addEventListener("touchmove", (e) => {
+      if (e.touches.length === 1 && lastX !== null) {
+        const dx = e.touches[0].clientX - lastX;
+        lastX = e.touches[0].clientX;
+        curRotY = (curRotY + dx * 0.6) % 360;
+        applyTransform();
+      }
+    }, { passive: true });
+
+    function tick() {
       if (spinning) {
         curRotY = (curRotY + 0.6) % 360;
-        rig.setAttribute("rotation", `0 ${curRotY} 0`);
+        applyTransform();
       }
-      requestAnimationFrame(tickSpin);
+      requestAnimationFrame(tick);
     }
-    tickSpin();
+    tick();
   </script>
 </body>
 </html>
