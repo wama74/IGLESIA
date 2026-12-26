@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Iglesia 3D — Cámara AR sobre Marcador</title>
+  <meta name="description" content="Apunta la cámara de tu celular al marcador HIRO de la tarjeta y observa la iglesia 3D brotando en vivo en Realidad Aumentada." />
+  <meta name="theme-color" content="#0b1220" />
+  <!-- A-Frame 1.5.0 + Official AR.js 3.4.5 (Proven iOS Safari & Android Chrome WebAR Marker Tracking) -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.5/aframe/build/aframe-ar.js"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: #f8fafc;
+    }
+    .hud-top {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      left: max(12px, env(safe-area-inset-left));
+      right: max(12px, env(safe-area-inset-right));
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .status-pill, .nav-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(11, 18, 32, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .status-pill.detected {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: #34d399;
+      color: #d1fae5;
+    }
+    .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #f59e0b; box-shadow: 0 0 10px #f59e0b;
+      flex-shrink: 0;
+    }
+    .status-pill.detected .dot {
+      background: #22c55e; box-shadow: 0 0 12px #22c55e;
+    }
+    .hud-bottom {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(11, 18, 32, 0.80);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .ctrl-btn {
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(30, 41, 59, 0.8);
+      color: #f8fafc;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ctrl-btn.active {
+      background: #38bdf8;
+      color: #0b1220;
+      border-color: #38bdf8;
+    }
+    .ctrl-btn:active { transform: scale(0.94); }
+    .reticle-hint {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .reticle-hint.hidden { opacity: 0; }
+    .reticle-box {
+      width: min(62vw, 250px);
+      height: min(62vw, 250px);
+      border: 3px dashed rgba(56, 189, 248, 0.78);
+      border-radius: 22px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 14px;
+      background: rgba(11, 18, 32, 0.12);
+    }
+    .reticle-box span {
+      background: rgba(11, 18, 32, 0.82);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e0f2fe;
+    }
+  </style>
+</head>
+<body>
+  <!-- Live Status HUD -->
+  <div class="hud-top">
+    <div id="status-pill" class="status-pill">
+      <span class="dot"></span>
+      <span id="status-text">Apunta la cámara al cuadro HIRO</span>
+    </div>
+    <a href="./" class="nav-btn">Visor 3D</a>
+  </div>
+
+  <!-- Scanning Target Reticle (hides automatically once HIRO marker is detected!) -->
+  <div id="reticle" class="reticle-hint">
+    <div class="reticle-box">
+      <span>Encuadra el marcador HIRO</span>
+    </div>
+  </div>
+
+  <!-- Live AR Interactive Controls -->
+  <div class="hud-bottom">
+    <button id="btn-sm" class="ctrl-btn" title="Reducir tamaño">− Tamaño</button>
+    <button id="btn-lg" class="ctrl-btn" title="Aumentar tamaño">+ Tamaño</button>
+    <button id="btn-rot" class="ctrl-btn" title="Girar 45°">⟳ Girar</button>
+    <button id="btn-spin" class="ctrl-btn" title="Giro automático">Auto-Giro</button>
+  </div>
+
+  <!-- Live Camera WebAR Scene -->
+  <a-scene
+    embedded
+    vr-mode-ui="enabled: false"
+    renderer="logarithmicDepthBuffer: true; antialias: true; colorManagement: true; exposure: 1.15;"
+    arjs="sourceType: webcam; debugUIEnabled: false; trackingMethod: best; detectionMode: mono;"
+  >
+    <a-assets timeout="30000">
+      <a-asset-item id="iglesia-model" src="assets/iglesia_ar_lite.glb"></a-asset-item>
+    </a-assets>
+
+    <!-- Balanced Architectural Daylight attached to Scene -->
+    <a-entity light="type: hemisphere; color: #dff2ff; groundColor: #6e6459; intensity: 1.25"></a-entity>
+    <a-entity light="type: directional; color: #fff6e5; intensity: 1.85" position="-2 4 3"></a-entity>
+    <a-entity light="type: directional; color: #b8dcff; intensity: 0.75" position="3 2 -2"></a-entity>
+
+    <!-- Official HIRO Marker Anchor (smooth stabilization enabled!) -->
+    <a-marker
+      id="church-marker"
+      preset="hiro"
+      smooth="true"
+      smoothCount="8"
+      smoothTolerance="0.01"
+      smoothThreshold="5"
+    >
+      <a-entity
+        id="church-rig"
+        position="0 0.02 0"
+        rotation="0 25 0"
+        scale="1.0 1.0 1.0"
+      >
+        <a-entity
+          gltf-model="#iglesia-model"
+          position="0 0 0"
+        ></a-entity>
+      </a-entity>
+    </a-marker>
+
+    <a-entity camera></a-entity>
+  </a-scene>
+
+  <script>
+    const marker = document.getElementById("church-marker");
+    const rig = document.getElementById("church-rig");
+    const pill = document.getElementById("status-pill");
+    const statusText = document.getElementById("status-text");
+    const reticle = document.getElementById("reticle");
+
+    let curScale = 1.0;
+    let curRotY = 25;
+    let spinning = false;
+
+    marker.addEventListener("markerFound", () => {
+      pill.classList.add("detected");
+      statusText.textContent = "Iglesia 3D detectada en AR";
+      reticle.classList.add("hidden");
+    });
+
+    marker.addEventListener("markerLost", () => {
+      pill.classList.remove("detected");
+      statusText.textContent = "Apunta la cámara al cuadro HIRO";
+      reticle.classList.remove("hidden");
+    });
+
+    document.getElementById("btn-sm").addEventListener("click", () => {
+      curScale = Math.max(0.35, curScale * 0.8);
+      rig.setAttribute("scale", `${curScale} ${curScale} ${curScale}`);
+    });
+    document.getElementById("btn-lg").addEventListener("click", () => {
+      curScale = Math.min(3.5, curScale * 1.25);
+      rig.setAttribute("scale", `${curScale} ${curScale} ${curScale}`);
+    });
+    document.getElementById("btn-rot").addEventListener("click", () => {
+      curRotY = (curRotY + 45) % 360;
+      rig.setAttribute("rotation", `0 ${curRotY} 0`);
+    });
+    document.getElementById("btn-spin").addEventListener("click", (e) => {
+      spinning = !spinning;
+      e.currentTarget.classList.toggle("active", spinning);
+    });
+
+    function tickSpin() {
+      if (spinning) {
+        curRotY = (curRotY + 0.6) % 360;
+        rig.setAttribute("rotation", `0 ${curRotY} 0`);
+      }
+      requestAnimationFrame(tickSpin);
+    }
+    tickSpin();
+  </script>
+</body>
+</html>
