@@ -1,0 +1,1676 @@
+{
+  "schema_version": "1.2.0",
+  "project": "IGLESIA_FF_Fase2_Hiperrealismo_24Shots",
+  "total_shots": 24,
+  "counts": {
+    "exterior": 5,
+    "interior": 19
+  },
+  "groups": [
+    {
+      "id": "fase2_altar_retablo_macros",
+      "label": "Altar Mayor, Retablo y Capillas Presbiterio (Sin Obstrucción)"
+    },
+    {
+      "id": "fase2_capillas_entorno_agua",
+      "label": "Pila Bautismal, Capilla Este, Vitrales Este y Coro (I22)"
+    },
+    {
+      "id": "fase2_texturas_pbr_macros",
+      "label": "Macros Ortogonales PBR (Vía Crucis, Caoba, Mármol, Puerta)"
+    },
+    {
+      "id": "fase2_exterior_correcciones",
+      "label": "Retomas Exteriores Corregidas (E01, E12, E13 y Cúpula)"
+    }
+  ],
+  "render_resolution": {
+    "width": 1024,
+    "height": 768,
+    "aspect_ratio": "4:3"
+  },
+  "coordinate_system": {
+    "units": "meters",
+    "origin_description": "Intersección Eje A (muro Oeste) y Eje 14 (fachada frontal Sur), Z=0 en piso nave (N=+-0.00)",
+    "axes": "+X = Este (derecha mirando al altar), +Y = Norte iglesia (hacia el altar), +Z = Arriba",
+    "church_dimensions_m": {
+      "width_x": 19.27,
+      "length_y": 59.04,
+      "tower_height_z": 36.14
+    },
+    "gps_calibration_required": {
+      "origin_lat": -3.6805090454127605,
+      "origin_lng": -79.68290443642651,
+      "church_north_bearing_deg": 281.4,
+      "note": "Pre-calibrado automáticamente con las coordenadas reales de tu captura Fase 1 (Iglesia Matriz de Piñas)."
+    }
+  },
+  "global_capture_rules": {
+    "orientation_lock": "landscape",
+    "default_overlay_opacity": 0.45,
+    "default_overlay_mode": "wireframe_edges",
+    "steady_hold_ms": 650,
+    "heading_tolerance_deg": 9.0,
+    "pitch_tolerance_deg": 7.0,
+    "roll_tolerance_deg": 4.0,
+    "edge_matching_method": "sobel_dilated_iou_with_orientation_gate"
+  },
+  "shots": [
+    {
+      "id": "H01",
+      "blender_camera_name": "Cam_Foto_H01",
+      "zone": "interior",
+      "group": "fase2_altar_retablo_macros",
+      "priority": "critica",
+      "title": "Altar Mayor Frontal Limpio (Sin Belén — Escudo AM y Baldosa)",
+      "instructions_es": "Recto frente a la mesa del altar a ~2.8 m (sin decoración navideña). Encaja las 4 columnas acanaladas, baldosa verde celadón, corona y monograma dorado AM.",
+      "assets": {
+        "reference_render": "renders/H01.jpg",
+        "transparent_edge_overlay": "overlays/H01_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H01_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 9.6,
+        "y": 44.1,
+        "z": 1.85
+      },
+      "target_local_m": {
+        "x": 9.6,
+        "y": 46.8,
+        "z": 1.5
+      },
+      "distance_to_target_m": 2.72,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 0.0,
+        "pitch": -7.39,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 36.0,
+        "hfov_deg": 53.13,
+        "vfov_deg": 41.11,
+        "phone_zoom_label": "1x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": false,
+        "gps_acceptance_radius_m": 0.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "altar_centro_am",
+          "u": 0.5,
+          "v": 0.568,
+          "world_m": {
+            "x": 9.6,
+            "y": 46.3,
+            "z": 1.45
+          }
+        },
+        {
+          "id": "mensa",
+          "u": 0.5,
+          "v": 0.2464,
+          "world_m": {
+            "x": 9.6,
+            "y": 46.3,
+            "z": 1.98
+          }
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "blender_camera_name": "Cam_Foto_H02",
+      "zone": "interior",
+      "group": "fase2_altar_retablo_macros",
+      "priority": "critica",
+      "title": "Predela del Retablo Mayor, Arcos Lobulados y Sede Presidencial",
+      "instructions_es": "Sobre el presbiterio a ~3.8 m recto a la base del retablo: captura la arquería gótica lobulada dorada, los 2 querubines centrales, cornisas con dentículos y la sede carmesí.",
+      "assets": {
+        "reference_render": "renders/H02.jpg",
+        "transparent_edge_overlay": "overlays/H02_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H02_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 9.6,
+        "y": 48.5,
+        "z": 2.35
+      },
+      "target_local_m": {
+        "x": 9.6,
+        "y": 52.35,
+        "z": 2.55
+      },
+      "distance_to_target_m": 3.86,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 0.0,
+        "pitch": 2.97,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 34.0,
+        "hfov_deg": 55.79,
+        "vfov_deg": 43.31,
+        "phone_zoom_label": "1x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": false,
+        "gps_acceptance_radius_m": 0.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "sede_centro",
+          "u": 0.5,
+          "v": 0.7582,
+          "world_m": {
+            "x": 9.6,
+            "y": 51.8,
+            "z": 1.85
+          }
+        },
+        {
+          "id": "querubines",
+          "u": 0.5,
+          "v": 0.4259,
+          "world_m": {
+            "x": 9.6,
+            "y": 52.1,
+            "z": 2.75
+          }
+        },
+        {
+          "id": "cornisa_predela",
+          "u": 0.5,
+          "v": 0.0949,
+          "world_m": {
+            "x": 9.6,
+            "y": 52.0,
+            "z": 3.68
+          }
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "blender_camera_name": "Cam_Foto_H03",
+      "zone": "interior",
+      "group": "fase2_altar_retablo_macros",
+      "priority": "critica",
+      "title": "Macro Hornacina Central — Arcángel, Arco Lobulado y Brocado",
+      "instructions_es": "Acercamiento en contrapicado ligero al nicho central del retablo: captura el arco gótico con 7 lóbulos dorados, frondas del gablete, columnas acanaladas, alas del Arcángel y brocado rojo.",
+      "assets": {
+        "reference_render": "renders/H03.jpg",
+        "transparent_edge_overlay": "overlays/H03_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H03_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 9.6,
+        "y": 48.3,
+        "z": 3.3
+      },
+      "target_local_m": {
+        "x": 9.6,
+        "y": 52.3,
+        "z": 5.25
+      },
+      "distance_to_target_m": 4.45,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 0.0,
+        "pitch": 25.99,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 42.0,
+        "hfov_deg": 46.4,
+        "vfov_deg": 35.64,
+        "phone_zoom_label": "1.5x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": false,
+        "gps_acceptance_radius_m": 0.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "arcangel",
+          "u": 0.5,
+          "v": 0.5707,
+          "world_m": {
+            "x": 9.6,
+            "y": 52.0,
+            "z": 4.9
+          }
+        },
+        {
+          "id": "arco_central",
+          "u": 0.5,
+          "v": 0.1771,
+          "world_m": {
+            "x": 9.6,
+            "y": 52.05,
+            "z": 6.2
+          }
+        },
+        {
+          "id": "col_izq",
+          "u": 0.2249,
+          "v": 0.5356,
+          "world_m": {
+            "x": 8.64,
+            "y": 52.0,
+            "z": 5.0
+          }
+        },
+        {
+          "id": "col_der",
+          "u": 0.7751,
+          "v": 0.5356,
+          "world_m": {
+            "x": 10.56,
+            "y": 52.0,
+            "z": 5.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "blender_camera_name": "Cam_Foto_H04",
+      "zone": "interior",
+      "group": "fase2_altar_retablo_macros",
+      "priority": "critica",
+      "title": "Macro Baldaquín Superior — Virgen de la Merced, Aguja y Ángeles",
+      "instructions_es": "Mirando hacia el remate superior del retablo: captura el baldaquín abierto con columnas, medallones laterales, Virgen de la Merced coronada, gablete calado con frondas y cruz superior.",
+      "assets": {
+        "reference_render": "renders/H04.jpg",
+        "transparent_edge_overlay": "overlays/H04_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H04_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 9.6,
+        "y": 46.8,
+        "z": 3.2
+      },
+      "target_local_m": {
+        "x": 9.6,
+        "y": 52.3,
+        "z": 8.55
+      },
+      "distance_to_target_m": 7.67,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 0.0,
+        "pitch": 44.21,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 42.0,
+        "hfov_deg": 46.4,
+        "vfov_deg": 35.64,
+        "phone_zoom_label": "1.5x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": false,
+        "gps_acceptance_radius_m": 0.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "virgen_merced",
+          "u": 0.5,
+          "v": 0.5862,
+          "world_m": {
+            "x": 9.6,
+            "y": 52.2,
+            "z": 7.9
+          }
+        },
+        {
+          "id": "gablete_corona",
+          "u": 0.5,
+          "v": 0.3173,
+          "world_m": {
+            "x": 9.6,
+            "y": 52.0,
+            "z": 9.6
+          }
+        },
+        {
+          "id": "cruz_remate",
+          "u": 0.5,
+          "v": 0.2165,
+          "world_m": {
+            "x": 9.6,
+            "y": 52.0,
+            "z": 10.5
+          }
+        },
+        {
+          "id": "angel_izq",
+          "u": 0.1619,
+          "v": 0.598,
+          "world_m": {
+            "x": 7.2,
+            "y": 53.1,
+            "z": 8.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "blender_camera_name": "Cam_Foto_H05",
+      "zone": "interior",
+      "group": "fase2_altar_retablo_macros",
+      "priority": "alta",
+      "title": "Macro Ala Izquierda del Retablo y Puerta Sacristía Oeste",
+      "instructions_es": "Frente al costado izquierdo del retablo: captura hornacina de la Dolorosa, gablete calado, agujas octogonales y puerta de madera de sacristía izquierda sin árboles.",
+      "assets": {
+        "reference_render": "renders/H05.jpg",
+        "transparent_edge_overlay": "overlays/H05_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H05_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 7.4,
+        "y": 48.0,
+        "z": 2.55
+      },
+      "target_local_m": {
+        "x": 7.3,
+        "y": 52.35,
+        "z": 4.95
+      },
+      "distance_to_target_m": 4.97,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 358.68,
+        "pitch": 28.88,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 34.0,
+        "hfov_deg": 55.79,
+        "vfov_deg": 43.31,
+        "phone_zoom_label": "1x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": false,
+        "gps_acceptance_radius_m": 0.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "estatua_izq",
+          "u": 0.5354,
+          "v": 0.4891,
+          "world_m": {
+            "x": 7.48,
+            "y": 52.0,
+            "z": 4.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "blender_camera_name": "Cam_Foto_H06",
+      "zone": "interior",
+      "group": "fase2_altar_retablo_macros",
+      "priority": "alta",
+      "title": "Macro Ambón (Púlpito) y Ala Derecha del Retablo",
+      "instructions_es": "Desde el borde derecho de las gradas: captura el ambón tallado completo (sin telas) en primer plano y detrás el ala derecha del retablo con San José y puerta derecha.",
+      "assets": {
+        "reference_render": "renders/H06.jpg",
+        "transparent_edge_overlay": "overlays/H06_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H06_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 12.3,
+        "y": 41.8,
+        "z": 1.85
+      },
+      "target_local_m": {
+        "x": 12.1,
+        "y": 47.5,
+        "z": 2.65
+      },
+      "distance_to_target_m": 5.76,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 357.99,
+        "pitch": 7.98,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 32.0,
+        "hfov_deg": 58.72,
+        "vfov_deg": 45.75,
+        "phone_zoom_label": "1x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": false,
+        "gps_acceptance_radius_m": 0.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "ambon",
+          "u": 0.586,
+          "v": 0.715,
+          "world_m": {
+            "x": 12.45,
+            "y": 44.3,
+            "z": 1.75
+          }
+        },
+        {
+          "id": "estatua_der",
+          "u": 0.4813,
+          "v": 0.3308,
+          "world_m": {
+            "x": 11.72,
+            "y": 52.0,
+            "z": 4.8
+          }
+        },
+        {
+          "id": "puerta_der",
+          "u": 0.5967,
+          "v": 0.6268,
+          "world_m": {
+            "x": 13.08,
+            "y": 52.5,
+            "z": 2.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "H07",
+      "blender_camera_name": "Cam_Foto_H07",
+      "zone": "interior",
+      "group": "fase2_altar_retablo_macros",
+      "priority": "alta",
+      "title": "Capilla Presbiterio Izquierda Limpia (Comulgatorio, Sagrario y Mural)",
+      "instructions_es": "Centrado frente al arco de la capilla izquierda (sin árboles): captura los balaustres torneados, velario, sagrario dorado con cúpula y el mural mosaico completo.",
+      "assets": {
+        "reference_render": "renders/H07.jpg",
+        "transparent_edge_overlay": "overlays/H07_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H07_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 2.48,
+        "y": 45.2,
+        "z": 1.75
+      },
+      "target_local_m": {
+        "x": 2.48,
+        "y": 52.8,
+        "z": 2.65
+      },
+      "distance_to_target_m": 7.65,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 0.0,
+        "pitch": 6.75,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 26.0,
+        "hfov_deg": 69.39,
+        "vfov_deg": 54.88,
+        "phone_zoom_label": "1x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": false,
+        "gps_acceptance_radius_m": 0.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "comulgatorio",
+          "u": 0.5,
+          "v": 0.7081,
+          "world_m": {
+            "x": 2.48,
+            "y": 49.4,
+            "z": 1.35
+          }
+        },
+        {
+          "id": "sagrario",
+          "u": 0.5,
+          "v": 0.587,
+          "world_m": {
+            "x": 2.48,
+            "y": 52.4,
+            "z": 1.95
+          }
+        },
+        {
+          "id": "mural_izq",
+          "u": 0.5,
+          "v": 0.3915,
+          "world_m": {
+            "x": 2.48,
+            "y": 53.1,
+            "z": 3.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "H08",
+      "blender_camera_name": "Cam_Foto_H08",
+      "zone": "interior",
+      "group": "fase2_altar_retablo_macros",
+      "priority": "critica",
+      "title": "Capilla Presbiterio Derecha Limpia — Tríptico Calvario y Frontal",
+      "instructions_es": "Frente a la capilla derecha (sin árboles ni escaleras): captura el tríptico gótico dorado del Calvario, los 5 arcos dorados del frontal del altar y el Cirio Pascual.",
+      "assets": {
+        "reference_render": "renders/H08.jpg",
+        "transparent_edge_overlay": "overlays/H08_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H08_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 16.75,
+        "y": 45.2,
+        "z": 1.75
+      },
+      "target_local_m": {
+        "x": 16.75,
+        "y": 52.6,
+        "z": 2.55
+      },
+      "distance_to_target_m": 7.44,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 0.0,
+        "pitch": 6.17,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 26.0,
+        "hfov_deg": 69.39,
+        "vfov_deg": 54.88,
+        "phone_zoom_label": "1x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": false,
+        "gps_acceptance_radius_m": 0.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "crucifijo",
+          "u": 0.5,
+          "v": 0.4121,
+          "world_m": {
+            "x": 16.75,
+            "y": 52.4,
+            "z": 3.2
+          }
+        },
+        {
+          "id": "frontal_arcos",
+          "u": 0.5,
+          "v": 0.7086,
+          "world_m": {
+            "x": 16.75,
+            "y": 51.8,
+            "z": 1.05
+          }
+        },
+        {
+          "id": "cirio_pascual",
+          "u": 0.9439,
+          "v": 0.7067,
+          "world_m": {
+            "x": 18.2,
+            "y": 47.6,
+            "z": 1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "H09",
+      "blender_camera_name": "Cam_Foto_H09",
+      "zone": "interior",
+      "group": "fase2_capillas_entorno_agua",
+      "priority": "critica",
+      "title": "Macro Pila Bautismal de Mármol (Perfil Torneado y Agua)",
+      "instructions_es": "Acercamiento en picado medio (~2.2 m) a la pila bautismal junto a la Capilla Este: captura molduras del mármol, pila interior con agua, reflejos y piso circundante.",
+      "assets": {
+        "reference_render": "renders/H09.jpg",
+        "transparent_edge_overlay": "overlays/H09_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H09_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 16.2,
+        "y": 38.4,
+        "z": 1.75
+      },
+      "target_local_m": {
+        "x": 18.15,
+        "y": 40.27,
+        "z": 0.88
+      },
+      "distance_to_target_m": 2.84,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 46.2,
+        "pitch": -17.85,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 36.0,
+        "hfov_deg": 53.13,
+        "vfov_deg": 41.11,
+        "phone_zoom_label": "1x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": false,
+        "gps_acceptance_radius_m": 0.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "pila_borde",
+          "u": 0.5,
+          "v": 0.4226,
+          "world_m": {
+            "x": 18.15,
+            "y": 40.27,
+            "z": 1.05
+          }
+        },
+        {
+          "id": "pila_agua",
+          "u": 0.5,
+          "v": 0.4639,
+          "world_m": {
+            "x": 18.15,
+            "y": 40.27,
+            "z": 0.96
+          }
+        },
+        {
+          "id": "pila_base",
+          "u": 0.5,
+          "v": 0.8217,
+          "world_m": {
+            "x": 18.15,
+            "y": 40.27,
+            "z": 0.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "H10",
+      "blender_camera_name": "Cam_Foto_H10",
+      "zone": "interior",
+      "group": "fase2_capillas_entorno_agua",
+      "priority": "alta",
+      "title": "Ábside y Bóveda Capilla Lateral Este (Mural Celeste y Cupulín)",
+      "instructions_es": "Dentro de la Capilla Este mirando ligeramente hacia arriba al ábside curvo: captura el mural celeste de la media cúpula del ábside, nervios dorados y cupulín central.",
+      "assets": {
+        "reference_render": "renders/H10.jpg",
+        "transparent_edge_overlay": "overlays/H10_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H10_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 21.5,
+        "y": 40.27,
+        "z": 1.75
+      },
+      "target_local_m": {
+        "x": 27.6,
+        "y": 40.27,
+        "z": 4.4
+      },
+      "distance_to_target_m": 6.65,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 90.0,
+        "pitch": 23.48,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 20.0,
+        "hfov_deg": 83.97,
+        "vfov_deg": 68.04,
+        "phone_zoom_label": "0.5x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": false,
+        "gps_acceptance_radius_m": 0.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "abside_cielo",
+          "u": 0.5,
+          "v": 0.4601,
+          "world_m": {
+            "x": 27.8,
+            "y": 40.27,
+            "z": 4.9
+          }
+        },
+        {
+          "id": "retablo_cima",
+          "u": 0.5,
+          "v": 0.4601,
+          "world_m": {
+            "x": 27.4,
+            "y": 40.27,
+            "z": 4.7
+          }
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "blender_camera_name": "Cam_Foto_H11",
+      "zone": "interior",
+      "group": "fase2_capillas_entorno_agua",
+      "priority": "critica",
+      "title": "Macro Tallado Madera Capilla Este (Rombos, Volutas y Virgen)",
+      "instructions_es": "Acercamiento recto a ~2.6 m al retablo tallado de madera caoba en la Capilla Este: captura la arquería gótica inferior, el friso de rombos, las volutas laterales con rosetas y el marco dorado.",
+      "assets": {
+        "reference_render": "renders/H11.jpg",
+        "transparent_edge_overlay": "overlays/H11_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H11_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 24.6,
+        "y": 40.27,
+        "z": 2.05
+      },
+      "target_local_m": {
+        "x": 27.55,
+        "y": 40.27,
+        "z": 2.55
+      },
+      "distance_to_target_m": 2.99,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 90.0,
+        "pitch": 9.62,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 34.0,
+        "hfov_deg": 55.79,
+        "vfov_deg": 43.31,
+        "phone_zoom_label": "1x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": false,
+        "gps_acceptance_radius_m": 0.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "icono_virgen",
+          "u": 0.5,
+          "v": 0.3731,
+          "world_m": {
+            "x": 27.4,
+            "y": 40.27,
+            "z": 2.82
+          }
+        },
+        {
+          "id": "voluta_izq",
+          "u": 0.1064,
+          "v": 0.4754,
+          "world_m": {
+            "x": 27.5,
+            "y": 41.5,
+            "z": 2.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "H12",
+      "blender_camera_name": "Cam_Foto_H12",
+      "zone": "interior",
+      "group": "fase2_capillas_entorno_agua",
+      "priority": "alta",
+      "title": "Vitrales del Costado Este (Transepto y Presbiterio Derecho)",
+      "instructions_es": "Frente a los vitrales escalonados del muro Este junto al Calvario (~4.2 m): extrae la iconografía real y el derrame celeste de las ventanas del lado derecho.",
+      "assets": {
+        "reference_render": "renders/H12.jpg",
+        "transparent_edge_overlay": "overlays/H12_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H12_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 15.1,
+        "y": 48.2,
+        "z": 1.75
+      },
+      "target_local_m": {
+        "x": 19.05,
+        "y": 48.4,
+        "z": 3.65
+      },
+      "distance_to_target_m": 4.39,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 87.1,
+        "pitch": 25.66,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 24.0,
+        "hfov_deg": 73.74,
+        "vfov_deg": 58.72,
+        "phone_zoom_label": "1x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": false,
+        "gps_acceptance_radius_m": 0.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "vitral_este_1",
+          "u": 0.8884,
+          "v": 0.4841,
+          "world_m": {
+            "x": 19.0,
+            "y": 45.93,
+            "z": 3.65
+          }
+        },
+        {
+          "id": "vitral_este_2",
+          "u": 0.1043,
+          "v": 0.5072,
+          "world_m": {
+            "x": 19.0,
+            "y": 51.05,
+            "z": 3.65
+          }
+        }
+      ]
+    },
+    {
+      "id": "H13",
+      "blender_camera_name": "Cam_Foto_H13",
+      "zone": "interior",
+      "group": "fase2_capillas_entorno_agua",
+      "priority": "media",
+      "title": "Nave Lateral Este — Confesionarios, Cuadros y Muro Derecho",
+      "instructions_es": "Diagonal a lo largo del muro Este (tramo medio): captura confesionarios tallados de madera, cuadros religiosos enmarcados, pilastras y mobiliario lateral.",
+      "assets": {
+        "reference_render": "renders/H13.jpg",
+        "transparent_edge_overlay": "overlays/H13_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H13_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 15.0,
+        "y": 14.5,
+        "z": 1.7
+      },
+      "target_local_m": {
+        "x": 19.0,
+        "y": 25.4,
+        "z": 2.25
+      },
+      "distance_to_target_m": 11.62,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 20.15,
+        "pitch": 2.71,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 24.0,
+        "hfov_deg": 73.74,
+        "vfov_deg": 58.72,
+        "phone_zoom_label": "1x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": false,
+        "gps_acceptance_radius_m": 0.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "cuadro_este",
+          "u": 0.6568,
+          "v": 0.3981,
+          "world_m": {
+            "x": 19.0,
+            "y": 20.55,
+            "z": 2.85
+          }
+        },
+        {
+          "id": "confesionario_2",
+          "u": 0.472,
+          "v": 0.5654,
+          "world_m": {
+            "x": 18.5,
+            "y": 25.43,
+            "z": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "H14",
+      "blender_camera_name": "Cam_Foto_H14",
+      "zone": "interior",
+      "group": "fase2_capillas_entorno_agua",
+      "priority": "critica",
+      "title": "Coro Alto (Retoma I22 Faltante) — Balaustrada y Vitral Interior",
+      "instructions_es": "Subiendo al coro (N=+4.6 m), desde el borde norte mirando hacia la fachada Sur: captura piso del coro, balaustrada, cara interior del vitral triangular de la rosa y cubierta.",
+      "assets": {
+        "reference_render": "renders/H14.jpg",
+        "transparent_edge_overlay": "overlays/H14_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H14_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 9.6,
+        "y": 7.6,
+        "z": 6.1
+      },
+      "target_local_m": {
+        "x": 9.6,
+        "y": 0.5,
+        "z": 9.5
+      },
+      "distance_to_target_m": 7.87,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 180.0,
+        "pitch": 25.59,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 20.0,
+        "hfov_deg": 83.97,
+        "vfov_deg": 68.04,
+        "phone_zoom_label": "0.5x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": false,
+        "gps_acceptance_radius_m": 0.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "vitral_tri_int",
+          "u": 0.5,
+          "v": 0.4186,
+          "world_m": {
+            "x": 9.6,
+            "y": 0.68,
+            "z": 10.4
+          }
+        },
+        {
+          "id": "pico_vitral",
+          "u": 0.5,
+          "v": 0.271,
+          "world_m": {
+            "x": 9.6,
+            "y": 0.68,
+            "z": 12.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "H15",
+      "blender_camera_name": "Cam_Foto_H15",
+      "zone": "interior",
+      "group": "fase2_texturas_pbr_macros",
+      "priority": "alta",
+      "title": "Macro PBR Estación del Vía Crucis (Talla en Relieve)",
+      "instructions_es": "Acercamiento recto (~1.8 m) a una estación del Vía Crucis en una columna: captura el marco tallado, relieve escultórico y grano de la madera para textura/normal map.",
+      "assets": {
+        "reference_render": "renders/H15.jpg",
+        "transparent_edge_overlay": "overlays/H15_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H15_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 7.1,
+        "y": 23.0,
+        "z": 3.65
+      },
+      "target_local_m": {
+        "x": 5.38,
+        "y": 23.0,
+        "z": 4.45
+      },
+      "distance_to_target_m": 1.9,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 270.0,
+        "pitch": 24.94,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 50.0,
+        "hfov_deg": 39.6,
+        "vfov_deg": 30.22,
+        "phone_zoom_label": "2x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": false,
+        "gps_acceptance_radius_m": 0.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "viacrucis_centro",
+          "u": 0.5,
+          "v": 0.4917,
+          "world_m": {
+            "x": 5.4,
+            "y": 23.0,
+            "z": 4.45
+          }
+        }
+      ]
+    },
+    {
+      "id": "H16",
+      "blender_camera_name": "Cam_Foto_H16",
+      "zone": "interior",
+      "group": "fase2_texturas_pbr_macros",
+      "priority": "alta",
+      "title": "Macro PBR Madera Caoba Barnizada y Zócalo de Columna",
+      "instructions_es": "Perpendicular a ~2.0 m de una columna del eje B: captura la veta natural, brillo especular del barniz, encuentro con el zócalo de mármol y pintura crema del arco.",
+      "assets": {
+        "reference_render": "renders/H16.jpg",
+        "transparent_edge_overlay": "overlays/H16_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H16_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 7.2,
+        "y": 18.08,
+        "z": 1.55
+      },
+      "target_local_m": {
+        "x": 5.25,
+        "y": 18.08,
+        "z": 1.55
+      },
+      "distance_to_target_m": 1.95,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 270.0,
+        "pitch": 0.0,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 40.0,
+        "hfov_deg": 48.46,
+        "vfov_deg": 37.3,
+        "phone_zoom_label": "1.5x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": false,
+        "gps_acceptance_radius_m": 0.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "veta_caoba",
+          "u": 0.5,
+          "v": 0.2341,
+          "world_m": {
+            "x": 5.25,
+            "y": 18.08,
+            "z": 1.9
+          }
+        }
+      ]
+    },
+    {
+      "id": "H17",
+      "blender_camera_name": "Cam_Foto_H17",
+      "zone": "interior",
+      "group": "fase2_texturas_pbr_macros",
+      "priority": "alta",
+      "title": "Macro PBR Piso de Mármol Diagonal y Cenefa Oscura",
+      "instructions_es": "Desde el pasillo mirando en picado (~45°) a un tramo sin alfombra: captura textura real de las vetas del mármol diagonal, juntas y franja oscura lateral.",
+      "assets": {
+        "reference_render": "renders/H17.jpg",
+        "transparent_edge_overlay": "overlays/H17_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H17_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 9.6,
+        "y": 12.0,
+        "z": 1.7
+      },
+      "target_local_m": {
+        "x": 9.6,
+        "y": 13.8,
+        "z": 0.02
+      },
+      "distance_to_target_m": 2.46,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 0.0,
+        "pitch": -43.03,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 36.0,
+        "hfov_deg": 53.13,
+        "vfov_deg": 41.11,
+        "phone_zoom_label": "1x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": false,
+        "gps_acceptance_radius_m": 0.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "marmol_centro",
+          "u": 0.5,
+          "v": 0.5786,
+          "world_m": {
+            "x": 9.6,
+            "y": 13.6,
+            "z": 0.02
+          }
+        }
+      ]
+    },
+    {
+      "id": "H18",
+      "blender_camera_name": "Cam_Foto_H18",
+      "zone": "interior",
+      "group": "fase2_texturas_pbr_macros",
+      "priority": "media",
+      "title": "Macro Pilas de Agua Bendita y Vestíbulo de Ingreso (Nártex)",
+      "instructions_es": "Recién ingresado al templo mirando hacia las pilas de agua bendita junto al portón principal y el cielo raso artesonado bajo el coro.",
+      "assets": {
+        "reference_render": "renders/H18.jpg",
+        "transparent_edge_overlay": "overlays/H18_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H18_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 9.6,
+        "y": 5.4,
+        "z": 1.65
+      },
+      "target_local_m": {
+        "x": 7.35,
+        "y": 2.15,
+        "z": 1.05
+      },
+      "distance_to_target_m": 4.0,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 214.7,
+        "pitch": -8.63,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 28.0,
+        "hfov_deg": 65.47,
+        "vfov_deg": 51.48,
+        "phone_zoom_label": "1x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": false,
+        "gps_acceptance_radius_m": 0.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "pila_agua_bendita",
+          "u": 0.5,
+          "v": 0.5836,
+          "world_m": {
+            "x": 7.35,
+            "y": 2.15,
+            "z": 0.72
+          }
+        }
+      ]
+    },
+    {
+      "id": "H19",
+      "blender_camera_name": "Cam_Foto_H19",
+      "zone": "exterior",
+      "group": "fase2_texturas_pbr_macros",
+      "priority": "alta",
+      "title": "Macro Puerta Principal Forjada Cerrada (Arte Completo)",
+      "instructions_es": "Exterior recto a ~3.6 m de la puerta central (idealmente con hojas cerradas): captura el diseño completo del hierro forjado, medallones plateados y travesaño de la paloma.",
+      "assets": {
+        "reference_render": "renders/H19.jpg",
+        "transparent_edge_overlay": "overlays/H19_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H19_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 9.6,
+        "y": -3.6,
+        "z": 2.1
+      },
+      "target_local_m": {
+        "x": 9.6,
+        "y": 0.2,
+        "z": 2.35
+      },
+      "distance_to_target_m": 3.81,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 0.0,
+        "pitch": 3.76,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 32.0,
+        "hfov_deg": 58.72,
+        "vfov_deg": 45.75,
+        "phone_zoom_label": "1x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": true,
+        "gps_acceptance_radius_m": 5.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "hoja_izq",
+          "u": 0.303,
+          "v": 0.6089,
+          "world_m": {
+            "x": 8.75,
+            "y": 0.25,
+            "z": 2.0
+          }
+        },
+        {
+          "id": "hoja_der",
+          "u": 0.697,
+          "v": 0.6089,
+          "world_m": {
+            "x": 10.45,
+            "y": 0.25,
+            "z": 2.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "H20",
+      "blender_camera_name": "Cam_Foto_H20",
+      "zone": "interior",
+      "group": "fase2_texturas_pbr_macros",
+      "priority": "alta",
+      "title": "Vitrales Oeste Faltantes (Ventanas 2 y 5 — Completar 7 Sacramentos)",
+      "instructions_es": "Recto frente al segundo vitral lateral izquierdo (Y=20.96 m) y quinto vitral (Y=35.71 m) para completar la colección real de todos los Sacramentos.",
+      "assets": {
+        "reference_render": "renders/H20.jpg",
+        "transparent_edge_overlay": "overlays/H20_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H20_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 4.8,
+        "y": 20.96,
+        "z": 1.65
+      },
+      "target_local_m": {
+        "x": 0.25,
+        "y": 20.96,
+        "z": 3.65
+      },
+      "distance_to_target_m": 4.97,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 270.0,
+        "pitch": 23.73,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 32.0,
+        "hfov_deg": 58.72,
+        "vfov_deg": 45.75,
+        "phone_zoom_label": "1x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": false,
+        "gps_acceptance_radius_m": 0.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "vitral_v2_centro",
+          "u": 0.5,
+          "v": 0.5,
+          "world_m": {
+            "x": 0.25,
+            "y": 20.96,
+            "z": 3.65
+          }
+        },
+        {
+          "id": "vitral_v2_cima",
+          "u": 0.5,
+          "v": 0.1994,
+          "world_m": {
+            "x": 0.25,
+            "y": 20.96,
+            "z": 5.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "H21",
+      "blender_camera_name": "Cam_Foto_H21",
+      "zone": "exterior",
+      "group": "fase2_exterior_correcciones",
+      "priority": "critica",
+      "title": "Retoma E01 — Fachada Principal Completa (Encuadre Limpio)",
+      "instructions_es": "En Fase 1 E01 salió apuntando al piso. Desde la plaza frente al eje central (~26 m), encuadra en horizontal la torre con cruz a la izquierda, el frontón con vitral al centro y las 3 puertas.",
+      "assets": {
+        "reference_render": "renders/H21.jpg",
+        "transparent_edge_overlay": "overlays/H21_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H21_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 9.6,
+        "y": -27.5,
+        "z": 1.4
+      },
+      "target_local_m": {
+        "x": 8.2,
+        "y": 1.0,
+        "z": 14.5
+      },
+      "distance_to_target_m": 31.4,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 357.19,
+        "pitch": 24.66,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 24.0,
+        "hfov_deg": 73.74,
+        "vfov_deg": 58.72,
+        "phone_zoom_label": "1x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": true,
+        "gps_acceptance_radius_m": 5.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "cruz_torre",
+          "u": 0.4125,
+          "v": 0.123,
+          "world_m": {
+            "x": 2.65,
+            "y": 2.65,
+            "z": 34.8
+          }
+        },
+        {
+          "id": "reloj",
+          "u": 0.4005,
+          "v": 0.2302,
+          "world_m": {
+            "x": 2.65,
+            "y": 1.2,
+            "z": 27.1
+          }
+        },
+        {
+          "id": "vitral_fronton",
+          "u": 0.5313,
+          "v": 0.5986,
+          "world_m": {
+            "x": 9.6,
+            "y": 0.0,
+            "z": 10.5
+          }
+        },
+        {
+          "id": "puerta_central",
+          "u": 0.5355,
+          "v": 0.8733,
+          "world_m": {
+            "x": 9.6,
+            "y": 0.0,
+            "z": 2.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "H22",
+      "blender_camera_name": "Cam_Foto_H22",
+      "zone": "exterior",
+      "group": "fase2_exterior_correcciones",
+      "priority": "critica",
+      "title": "Retoma E12 — Fachada Posterior Real del Templo (Muro Norte)",
+      "instructions_es": "En Fase 1 E12 apuntó al Hotel Ciudad de Piñas. Ubícate detrás de la iglesia mirando HACIA el muro Norte del templo: encuadra los 3 grupos de ventanas superiores y 2 ventanas inferiores.",
+      "assets": {
+        "reference_render": "renders/H22.jpg",
+        "transparent_edge_overlay": "overlays/H22_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H22_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 9.6,
+        "y": 75.5,
+        "z": -1.6
+      },
+      "target_local_m": {
+        "x": 9.6,
+        "y": 59.04,
+        "z": 5.5
+      },
+      "distance_to_target_m": 17.93,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 180.0,
+        "pitch": 23.33,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 24.0,
+        "hfov_deg": 73.74,
+        "vfov_deg": 58.72,
+        "phone_zoom_label": "1x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": true,
+        "gps_acceptance_radius_m": 5.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "ventanas_post_centro",
+          "u": 0.5,
+          "v": 0.4051,
+          "world_m": {
+            "x": 9.6,
+            "y": 59.1,
+            "z": 7.65
+          }
+        },
+        {
+          "id": "cornisa_post",
+          "u": 0.5,
+          "v": 0.261,
+          "world_m": {
+            "x": 9.6,
+            "y": 59.15,
+            "z": 11.35
+          }
+        }
+      ]
+    },
+    {
+      "id": "H23",
+      "blender_camera_name": "Cam_Foto_H23",
+      "zone": "exterior",
+      "group": "fase2_exterior_correcciones",
+      "priority": "alta",
+      "title": "Retoma E13 — Capilla Este y Ábside Semicircular sin Obstrucción",
+      "instructions_es": "En el costado Este más cerca de la reja/calle (~16 m) elevando la cámara para evitar obstrucción del árbol y la verja: captura el ábside curvo, remate turquesa y bóvedas.",
+      "assets": {
+        "reference_render": "renders/H23.jpg",
+        "transparent_edge_overlay": "overlays/H23_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H23_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": 39.0,
+        "y": 40.27,
+        "z": 1.2
+      },
+      "target_local_m": {
+        "x": 26.5,
+        "y": 40.27,
+        "z": 5.2
+      },
+      "distance_to_target_m": 13.12,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 270.0,
+        "pitch": 17.74,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 24.0,
+        "hfov_deg": 73.74,
+        "vfov_deg": 58.72,
+        "phone_zoom_label": "1x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": true,
+        "gps_acceptance_radius_m": 5.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "abside_este",
+          "u": 0.5,
+          "v": 0.4924,
+          "world_m": {
+            "x": 30.5,
+            "y": 40.27,
+            "z": 4.0
+          }
+        },
+        {
+          "id": "cupulin_este",
+          "u": 0.5,
+          "v": 0.4139,
+          "world_m": {
+            "x": 22.03,
+            "y": 40.27,
+            "z": 8.5
+          }
+        },
+        {
+          "id": "cupula_mayor",
+          "u": 0.5,
+          "v": 0.2993,
+          "world_m": {
+            "x": 9.59,
+            "y": 40.27,
+            "z": 18.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "H24",
+      "blender_camera_name": "Cam_Foto_H24",
+      "zone": "exterior",
+      "group": "fase2_exterior_correcciones",
+      "priority": "alta",
+      "title": "Detalle Cúpula Principal, Tambor y Mosaico Turquesa (Sin Cables)",
+      "instructions_es": "Desde el lado Oeste/Suroeste con zoom 2x apuntando limpio por encima de los cables eléctricos hacia la cúpula octogonal, nervios blancos, tambor y linterna.",
+      "assets": {
+        "reference_render": "renders/H24.jpg",
+        "transparent_edge_overlay": "overlays/H24_overlay.png",
+        "alignment_edge_mask_240x180": "overlays/H24_edgemask_240x180.png"
+      },
+      "position_local_m": {
+        "x": -14.5,
+        "y": 32.0,
+        "z": 1.6
+      },
+      "target_local_m": {
+        "x": 9.59,
+        "y": 40.27,
+        "z": 16.8
+      },
+      "distance_to_target_m": 29.66,
+      "orientation_local_deg": {
+        "yaw_from_church_north": 71.05,
+        "pitch": 30.83,
+        "roll": 0.0
+      },
+      "optics": {
+        "focal_length_35mm_eq": 48.0,
+        "hfov_deg": 41.11,
+        "vfov_deg": 31.42,
+        "phone_zoom_label": "2x",
+        "aspect_ratio": "4:3"
+      },
+      "guidance": {
+        "use_gps": true,
+        "gps_acceptance_radius_m": 5.0,
+        "min_alignment_score_pct": 70
+      },
+      "landmarks_2d": [
+        {
+          "id": "linterna_cruz",
+          "u": 0.5,
+          "v": 0.1868,
+          "world_m": {
+            "x": 9.59,
+            "y": 40.27,
+            "z": 23.6
+          }
+        },
+        {
+          "id": "cupula_centro",
+          "u": 0.5,
+          "v": 0.4395,
+          "world_m": {
+            "x": 9.59,
+            "y": 40.27,
+            "z": 18.0
+          }
+        },
+        {
+          "id": "tambor_ventana",
+          "u": 0.4567,
+          "v": 0.6085,
+          "world_m": {
+            "x": 7.0,
+            "y": 40.27,
+            "z": 13.5
+          }
+        }
+      ]
+    }
+  ]
+}

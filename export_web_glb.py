@@ -46,7 +46,10 @@ PBR_PRESETS = {
     "Mat_Interior_Plaster":   ((0.90, 0.88, 0.84, 1.0), 0.0, 0.72),
     "Mat_Gold_Leaf":          ((0.78, 0.54, 0.12, 1.0), 0.88, 0.24),
     "Mat_Crimson_Velvet":     ((0.24, 0.012, 0.016, 1.0), 0.0, 0.82),
-    "Mat_Marble_Cream":       ((0.82, 0.78, 0.72, 1.0), 0.0, 0.20),
+    "Mat_Crimson_Brocade":    ((0.44, 0.025, 0.024, 1.0), 0.0, 0.44),
+    "Mat_Statue_Porcelain":   ((0.88, 0.74, 0.64, 1.0), 0.0, 0.28),
+    "Mat_Water_Caustics":     ((0.55, 0.82, 0.88, 1.0), 0.05, 0.04),
+    "Mat_Marble_Cream":       ((0.84, 0.80, 0.74, 1.0), 0.0, 0.14),
     "Mat_Dark_Marble_Trim":   ((0.11, 0.13, 0.15, 1.0), 0.0, 0.22),
     "Mat_Altar_GreenTile":    ((0.50, 0.60, 0.48, 1.0), 0.0, 0.26),
     "Mat_Altar_Linen":        ((0.94, 0.94, 0.92, 1.0), 0.0, 0.85),
@@ -93,6 +96,8 @@ def simplify_materials_for_gltf():
             bsdf.inputs["Roughness"].default_value = rough
             if mat.name == "Mat_Dark_Glass":
                 bsdf.inputs["Alpha"].default_value = 0.82
+            elif mat.name == "Mat_Water_Caustics":
+                bsdf.inputs["Alpha"].default_value = 0.62
             nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
         elif mat.name in EMISSIVE_SOLIDS:
             col, em = EMISSIVE_SOLIDS[mat.name]
@@ -181,8 +186,21 @@ def replace_horizon_street_with_maquette_base():
 
 
 def tag_and_prepare_scene():
+    # Remove cameras, lights, volumetric scatter domain, and hidden procedural templates
     for obj in list(bpy.data.objects):
-        if obj.type in ("CAMERA", "LIGHT"):
+        if obj.type in ("CAMERA", "LIGHT") or obj.name == "Interior_Atmosphere_Volume" or obj.hide_render:
+            bpy.data.objects.remove(obj, do_unlink=True)
+
+    # Convert Geometry Nodes CURVE objects (crockets & cornice dentils) into realized MESH objects!
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    for obj in list(bpy.data.objects):
+        if obj.type == "CURVE":
+            eval_obj = obj.evaluated_get(depsgraph)
+            me = bpy.data.meshes.new_from_object(eval_obj)
+            if len(me.polygons) > 0:
+                mobj = bpy.data.objects.new(obj.name + "_Realized", me)
+                mobj.matrix_world = obj.matrix_world.copy()
+                bpy.context.scene.collection.objects.link(mobj)
             bpy.data.objects.remove(obj, do_unlink=True)
 
     bpy.ops.object.select_all(action="DESELECT")

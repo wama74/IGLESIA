@@ -24,9 +24,12 @@ def main():
     ewg.simplify_materials_for_gltf()
     ewg.replace_horizon_street_with_maquette_base()
 
-    # Remove cameras/lights/empties
+    # Remove cameras/lights/empties/volumes/hidden templates and convert GN curves
     for obj in list(bpy.data.objects):
-        if obj.type in ("CAMERA", "LIGHT"):
+        if obj.type in ("CAMERA", "LIGHT") or obj.name == "Interior_Atmosphere_Volume" or obj.hide_render:
+            bpy.data.objects.remove(obj, do_unlink=True)
+    for obj in list(bpy.data.objects):
+        if obj.type == "CURVE":
             bpy.data.objects.remove(obj, do_unlink=True)
     for obj in bpy.data.objects:
         if obj.parent:
