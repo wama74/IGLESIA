@@ -21,7 +21,19 @@ def replace_webp_textures_with_png():
     mapping = {
         "clock_face": os.path.join(TEX_DIR, "clock_face.png"),
         "stained_glass_front": os.path.join(TEX_DIR, "stained_glass_front.png"),
+        "stained_glass_clerestory": os.path.join(TEX_DIR, "stained_glass_clerestory.png"),
         "stained_glass_window": os.path.join(TEX_DIR, "stained_glass_window.png"),
+        "vitral_bautismo": os.path.join(TEX_DIR, "vitral_bautismo.png"),
+        "vitral_confirmacion": os.path.join(TEX_DIR, "vitral_confirmacion.png"),
+        "vitral_matrimonio": os.path.join(TEX_DIR, "vitral_matrimonio.png"),
+        "vitral_reconciliacion": os.path.join(TEX_DIR, "vitral_reconciliacion.png"),
+        "floor_nave_tile": os.path.join(TEX_DIR, "floor_nave_tile.png"),
+        "mural_retablo_angels": os.path.join(TEX_DIR, "mural_retablo_angels.png"),
+        "mural_virgen_exterior": os.path.join(TEX_DIR, "mural_virgen_exterior.png"),
+        "mural_capilla_izq": os.path.join(TEX_DIR, "mural_capilla_izq.png"),
+        "icon_capilla_este": os.path.join(TEX_DIR, "icon_capilla_este.png"),
+        "door_transom_center": os.path.join(TEX_DIR, "door_transom_center.png"),
+        "door_transom_side": os.path.join(TEX_DIR, "door_transom_side.png"),
     }
     for mat in bpy.data.materials:
         if not mat.use_nodes:

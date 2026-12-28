@@ -328,7 +328,7 @@ function init() {
           }
           const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
           for (const m of mats) {
-            if (m && (m.name.includes("StainedGlass") || m.name.includes("Clock"))) {
+            if (m && (m.name.includes("StainedGlass") || m.name.includes("Vitral") || m.name.includes("Clock") || m.name.includes("Niche_Glow"))) {
               emissiveMats.push(m);
             }
           }
